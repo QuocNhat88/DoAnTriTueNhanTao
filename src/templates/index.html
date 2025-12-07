@@ -42,7 +42,7 @@
         padding: 10px;
         border: 1px solid #ddd;
         border-radius: 5px;
-        box-sizing: border-box; /* Để padding không làm vỡ khung */
+        box-sizing: border-box;
       }
       button {
         width: 100%;
@@ -67,12 +67,32 @@
         font-weight: bold;
         font-size: 18px;
       }
+
+      /* Nút train lại mô hình */
+      .train-btn {
+        margin-top: 15px;
+        background-color: #007bff;
+      }
+      .train-btn:hover {
+        background-color: #0064d1;
+      }
+
+      .train-message {
+        margin-top: 15px;
+        padding: 12px;
+        background-color: #e3f2fd;
+        color: #1565c0;
+        border-radius: 5px;
+        font-weight: bold;
+      }
     </style>
   </head>
+
   <body>
     <div class="container">
       <h2>🔥 Dự Đoán Calo 🔥</h2>
 
+      <!-- FORM DỰ ĐOÁN -->
       <form action="/predict" method="post">
         <div class="form-group">
           <label>Giới tính:</label>
@@ -145,8 +165,21 @@
         <button type="submit">DỰ ĐOÁN NGAY</button>
       </form>
 
+      <!-- HIỂN THỊ KẾT QUẢ -->
       {% if prediction_text %}
       <div class="result">{{ prediction_text }}</div>
+      {% endif %}
+
+      <!-- NÚT TRAIN LẠI MÔ HÌNH -->
+      <form action="/retrain" method="post">
+        <button class="train-btn" type="submit">
+          🔁 Huấn luyện lại mô hình
+        </button>
+      </form>
+
+      <!-- THÔNG BÁO TRAIN -->
+      {% if train_message %}
+      <div class="train-message">{{ train_message }}</div>
       {% endif %}
     </div>
   </body>
